@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Constructor de Objetivos de Aprendizaje SMART — Aprendizaje de Adultos</title>
+<style>
+  :root {
+    --utt-red: #c8102e;
+    --utt-dark: #1f2937;
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --good: #2e7d32;
+    --bad: #c0392b;
+    --muted: #6b7280;
+    --accent: #f4a261;
+    --soft: #fce8e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(135deg, #f7f5f0 0%, #fce8e8 100%);
+    color: var(--utt-dark);
+    margin: 0;
+    padding: 24px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 20px; }
+  header h1 {
+    color: var(--utt-red);
+    margin: 0;
+    font-size: 1.9rem;
+    letter-spacing: 0.3px;
+  }
+  header p { color: var(--muted); margin: 6px 0 0; }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px 26px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+  }
+
+  .progress-bar {
+    height: 10px;
+    background: #ececec;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--utt-red), var(--accent));
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .step-tag {
+    display: inline-block;
+    background: var(--utt-red);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .step-tag.gray { background: #9aa0a6; }
+
+  h2 { margin: 4px 0 6px; color: var(--utt-dark); font-size: 1.25rem; }
+  .hint { color: var(--muted); font-size: 0.92rem; margin: 0 0 14px; }
+
+  label.field-label {
+    display: block;
+    font-weight: 600;
+    margin: 10px 0 6px;
+    font-size: 0.95rem;
+  }
+
+  input[type="text"], textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #d8d8d8;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fff;
+    transition: border-color 0.2s;
+  }
+  input[type="text"]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--utt-red);
+  }
+  textarea { min-height: 70px; resize: vertical; }
+
+  .verb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .verb-btn {
+    padding: 8px 10px;
+    border: 1.5px solid #e0e0e0;
+    background: #fafafa;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .verb-btn:hover { border-color: var(--utt-red); background: #fff; }
+  .verb-btn.selected {
+    background: var(--utt-red);
+    color: #fff;
+    border-color: var(--utt-red);
+    font-weight: 600;
+  }
+
+  .bloom-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 10px;
+  }
+  .bloom-tab {
+    padding: 6px 12px;
+    border-radius: 16px;
+    background: #efefef;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 0.82rem;
+    transition: all 0.15s;
+  }
+  .bloom-tab:hover { background: #e2e2e2; }
+  .bloom-tab.active {
+    background: var(--utt-dark);
+    color: #fff;
+    border-color: var(--utt-dark);
+  }
+
+  .preview-card {
+    background: linear-gradient(135deg, #fff 0%, var(--soft) 100%);
+    border-left: 5px solid var(--utt-red);
+  }
+  .preview-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    background: #fff;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px dashed #e0c0c0;
+    min-height: 60px;
+  }
+  .preview-text .placeholder { color: #b0b0b0; font-style: italic; }
+  .preview-text .part {
+    background: #fff4e6;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: var(--utt-dark);
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .check-row:last-child { border-bottom: none; }
+  .check-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    font-size: 0.95rem;
+  }
+  .check-icon.ok { background: var(--good); }
+  .check-icon.no { background: #c0c0c0; }
+  .check-letter {
+    font-weight: 700;
+    margin-right: 4px;
+    color: var(--utt-red);
+  }
+  .check-msg { font-size: 0.95rem; }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  button.action {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.1s, box-shadow 0.2s;
+  }
+  button.action:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+  .btn-primary { background: var(--utt-red); color: #fff; }
+  .btn-secondary { background: #fff; color: var(--utt-dark); border: 1.5px solid #d0d0d0 !important; }
+  .btn-ghost { background: transparent; color: var(--muted); text-decoration: underline; }
+
+  .score-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-left: 8px;
+  }
+  .score-low { background: #ffe1e1; color: var(--bad); }
+  .score-mid { background: #fff4d6; color: #b07900; }
+  .score-high { background: #d8f1da; color: var(--good); }
+
+  details {
+    background: #fafafa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    border: 1px solid #eee;
+  }
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--utt-red);
+    font-size: 0.92rem;
+  }
+  details p { margin: 8px 0 0; font-size: 0.92rem; color: var(--utt-dark); }
+
+  .template-banner {
+    background: #fff8ee;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+  }
+  .template-banner code {
+    background: #fff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "Consolas", monospace;
+    font-size: 0.88rem;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-top: 20px;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .no-print { display: none !important; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Constructor de Objetivos de Aprendizaje SMART</h1>
+    <p>Aprendizaje de Adultos — Sección 1.5 · Formulación de objetivos de aprendizaje claros y alcanzables</p>
+  </header>
+
+  <div class="card no-print">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="template-banner">
+      <strong>Plantilla SMART:</strong>
+      <code>Al finalizar (tiempo), (audiencia) podrán (verbo = desempeño), evaluado mediante (instrumento + estándar/criterios).</code>
+    </div>
+    <p class="hint" style="margin:0">
+      Completa cada paso a continuación. Tu objetivo de aprendizaje se arma en tiempo real al pie. Cuando las cinco verificaciones SMART estén en verde, tu objetivo estará listo para usarse.
+    </p>
+  </div>
+
+  <!-- STEP 1: AUDIENCE (Specific - who) -->
+  <div class="card">
+    <span class="step-tag">Paso 1 · Específico</span>
+    <h2>¿Quiénes son los aprendices?</h2>
+    <p class="hint">Nombra a la audiencia con precisión. "Estudiantes" es vago; "estudiantes de primer año de Ingeniería de la UTT" es específico.</p>
+    <label class="field-label" for="audience">La audiencia (quiénes lo lograrán):</label>
+    <input type="text" id="audience" placeholder="p. ej., estudiantes de primer año de Ingeniería de la UTT" />
+    <details><summary>Por qué importa</summary>
+      <p>El criterio <strong>Específico</strong> te pide expresar de manera concisa <em>qué</em> se hará y <em>quién</em> lo logrará. Nombrar a la audiencia también activa el principio adulto de "Necesidad de saber": los aprendices ven que el objetivo les concierne.</p>
+    </details>
+  </div>
+
+  <!-- STEP 2: VERB (Specific / Bloom's) -->
+  <div class="card">
+    <span class="step-tag">Paso 2 · Específico + Medible</span>
+    <h2>Elige un verbo de acción (Taxonomía de Bloom)</h2>
+    <p class="hint">Selecciona un verbo que describa una <strong>conducta observable</strong>. Evita verbos difusos como "entender" o "saber"; no se pueden medir.</p>
+
+    <div class="bloom-tabs" id="bloomTabs">
+      <div class="bloom-tab active" data-level="remember">1. Recordar</div>
+      <div class="bloom-tab" data-level="understand">2. Comprender</div>
+      <div class="bloom-tab" data-level="apply">3. Aplicar</div>
+      <div class="bloom-tab" data-level="analyze">4. Analizar</div>
+      <div class="bloom-tab" data-level="evaluate">5. Evaluar</div>
+      <div class="bloom-tab" data-level="create">6. Crear</div>
+    </div>
+
+    <div class="verb-grid" id="verbGrid"></div>
+
+    <label class="field-label" for="verbCustom" style="margin-top:14px">Verbo seleccionado o personalizado:</label>
+    <input type="text" id="verbCustom" placeholder="Haz clic en un verbo de arriba o escribe el tuyo" />
+
+    <details><summary>¿Por qué verbos de acción?</summary>
+      <p>Verbos como "enumerar" apuntan al recuerdo de orden inferior; verbos como "formular" apuntan a la creación de orden superior. Los verbos concretos hacen explícito el aprendizaje y vuelven evaluable al objetivo.</p>
+    </details>
+  </div>
+
+  <!-- STEP 3: PERFORMANCE / CONTENT -->
+  <div class="card">
+    <span class="step-tag">Paso 3 · Específico + Relevante</span>
+    <h2>¿Qué realizarán y por qué es relevante?</h2>
+    <p class="hint">Describe la tarea o el contenido concreto. Vincúlalo con el propósito del programa o el rol profesional del aprendiz para que sea <strong>relevante</strong>.</p>
+    <label class="field-label" for="performance">El desempeño / contenido:</label>
+    <input type="text" id="performance" placeholder="p. ej., un informe de identificación de riesgos para un estudio de caso de una planta química" />
+  </div>
+
+  <!-- STEP 4: MEASURABLE -->
+  <div class="card">
+    <span class="step-tag">Paso 4 · Medible + Alcanzable</span>
+    <h2>¿Cómo se medirá el logro?</h2>
+    <p class="hint">Indica la evaluación Y el estándar. Sin un estándar ("al menos 80 %", "según la lista de verificación de la industria"), no se puede juzgar el logro del objetivo.</p>
+    <label class="field-label" for="assessment">Evaluación / instrumento de medición:</label>
+    <input type="text" id="assessment" placeholder="p. ej., una presentación grupal evaluada por pares" />
+    <label class="field-label" for="standard">Estándar o criterio:</label>
+    <input type="text" id="standard" placeholder="p. ej., obteniendo al menos 75 % en la rúbrica de SST" />
+    <details><summary>Verificación de "Alcanzable"</summary>
+      <p>Confirma que los aprendices cuentan con las habilidades previas y los recursos necesarios y que el desempeño es observable. Los objetivos poco realistas generan frustración y desmotivación.</p>
+    </details>
+  </div>
+
+  <!-- STEP 5: TIME-BOUND -->
+  <div class="card">
+    <span class="step-tag">Paso 5 · Temporal</span>
+    <h2>¿Para cuándo?</h2>
+    <p class="hint">Establece un plazo realista: fin de sesión, fin de módulo, fin de semestre. "Al finalizar…" funciona bien.</p>
+    <label class="field-label" for="time">Plazo:</label>
+    <input type="text" id="time" placeholder="p. ej., la semana 6" />
+  </div>
+
+  <!-- LIVE PREVIEW -->
+  <div class="card preview-card">
+    <span class="step-tag gray">Tu objetivo de aprendizaje SMART</span>
+    <h2>Vista previa en vivo <span id="scoreBadge" class="score-badge score-low">0 / 5</span></h2>
+    <p class="preview-text" id="preview">
+      <span class="placeholder">Comienza a completar los pasos de arriba y tu objetivo aparecerá aquí…</span>
+    </p>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="card">
+    <span class="step-tag">Autoverificación SMART</span>
+    <h2>¿Supera las cinco pruebas?</h2>
+    <div id="checklist"></div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="card no-print">
+    <div class="btn-row">
+      <button class="action btn-primary" onclick="copyOutcome()">Copiar objetivo</button>
+      <button class="action btn-secondary" onclick="window.print()">Imprimir / Guardar como PDF</button>
+      <button class="action btn-ghost" onclick="loadExample()">Cargar ejemplo resuelto</button>
+      <button class="action btn-ghost" onclick="resetAll()">Reiniciar</button>
+    </div>
+    <p class="hint" id="copyMsg" style="margin-top:10px;color:var(--good);display:none">Copiado al portapapeles.</p>
+  </div>
+
+  <footer>
+    The University of Trinidad and Tobago · Módulo de Aprendizaje de Adultos 1.5 · Formulación de objetivos de aprendizaje claros y alcanzables
+  </footer>
+</div>
+
+<script>
+  // ---------- Bloom's verbs ----------
+  const VERBS = {
+    remember:   ["enumerar", "definir", "identificar", "nombrar", "recordar", "enunciar", "rotular", "relacionar"],
+    understand: ["explicar", "describir", "resumir", "clasificar", "interpretar", "comparar", "parafrasear", "discutir"],
+    apply:      ["aplicar", "demostrar", "calcular", "implementar", "resolver", "usar", "ejecutar", "llevar a cabo"],
+    analyze:    ["analizar", "diferenciar", "examinar", "categorizar", "investigar", "contrastar", "deconstruir"],
+    evaluate:   ["evaluar", "justificar", "criticar", "valorar", "defender", "juzgar", "argumentar", "recomendar"],
+    create:     ["diseñar", "formular", "construir", "desarrollar", "producir", "componer", "planificar", "generar"]
+  };
+
+  const $ = id => document.getElementById(id);
+  const fields = ["audience", "verbCustom", "performance", "assessment", "standard", "time"];
+
+  // ---------- Bloom tabs + verb chips ----------
+  function renderVerbs(level) {
+    const grid = $("verbGrid");
+    grid.innerHTML = "";
+    VERBS[level].forEach(v => {
+      const b = document.createElement("div");
+      b.className = "verb-btn";
+      b.textContent = v;
+      if ($("verbCustom").value.trim().toLowerCase() === v) b.classList.add("selected");
+      b.onclick = () => {
+        $("verbCustom").value = v;
+        document.querySelectorAll(".verb-btn").forEach(x => x.classList.remove("selected"));
+        b.classList.add("selected");
+        update();
+      };
+      grid.appendChild(b);
+    });
+  }
+  document.querySelectorAll(".bloom-tab").forEach(t => {
+    t.onclick = () => {
+      document.querySelectorAll(".bloom-tab").forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+      renderVerbs(t.dataset.level);
+    };
+  });
+  renderVerbs("remember");
+
+  // ---------- Live build ----------
+  function part(text, placeholder) {
+    return text.trim()
+      ? `<span class="part">${escapeHtml(text.trim())}</span>`
+      : `<span class="placeholder">[${placeholder}]</span>`;
+  }
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  function update() {
+    const v = Object.fromEntries(fields.map(f => [f, $(f).value]));
+
+    // Build the sentence following the template
+    const sentence =
+      "Al finalizar " + part(v.time, "tiempo") +
+      ", " + part(v.audience, "audiencia") +
+      " podrán " + part(v.verbCustom, "verbo") +
+      " " + part(v.performance, "desempeño") +
+      ", evaluado mediante " + part(v.assessment, "evaluación") +
+      " " + part(v.standard, "estándar / criterio") + ".";
+
+    $("preview").innerHTML = sentence;
+
+    runChecks(v);
+    updateProgress(v);
+  }
+
+  // ---------- SMART checklist ----------
+  const FUZZY = [
+    "saber", "conocer", "entender", "comprender", "apreciar", "aprender",
+    "captar", "asimilar", "estar consciente", "estar al tanto",
+    "estar familiarizado", "ser consciente"
+  ];
+
+  function runChecks(v) {
+    const verb = v.verbCustom.trim().toLowerCase();
+    const isFuzzy = FUZZY.some(f => verb === f || verb.startsWith(f + " "));
+
+    const checks = [
+      {
+        letter: "S",
+        label: "Específico",
+        pass: v.audience.trim().length > 2 && v.performance.trim().length > 2 && verb && !isFuzzy,
+        msgOk: "Se especifican la audiencia, el verbo de acción y el desempeño.",
+        msgNo: isFuzzy
+          ? `Reemplaza el verbo difuso «${verb}» por uno observable (p. ej., explicar, demostrar, diseñar).`
+          : "Agrega la audiencia, un verbo de acción observable y el desempeño/contenido."
+      },
+      {
+        letter: "M",
+        label: "Medible",
+        pass: v.assessment.trim().length > 2 && v.standard.trim().length > 2,
+        msgOk: "Se indican una evaluación y un estándar claro.",
+        msgNo: "Indica tanto la evaluación (cómo) COMO el estándar/criterio (qué tan bien: p. ej., 75 %, rúbrica, lista de verificación)."
+      },
+      {
+        letter: "A",
+        label: "Alcanzable",
+        pass: !!verb && !isFuzzy && v.performance.trim().length > 2,
+        msgOk: "El desempeño es observable, por lo que el logro puede demostrarse.",
+        msgNo: "Haz que el desempeño sea observable: si no puedes ver al aprendiz realizarlo, no puedes juzgar que se haya alcanzado."
+      },
+      {
+        letter: "R",
+        label: "Relevante",
+        pass: v.audience.trim().length > 2 && v.performance.trim().length > 10,
+        msgOk: "El desempeño es lo suficientemente concreto como para conectarse con el rol profesional del aprendiz.",
+        msgNo: "Vincula el desempeño con el propósito del programa o el rol profesional del aprendiz: descríbelo de forma más concreta."
+      },
+      {
+        letter: "T",
+        label: "Temporal",
+        pass: v.time.trim().length > 2,
+        msgOk: "Se establece un plazo claro.",
+        msgNo: "Agrega un plazo (p. ej., «el final de la semana 6», «al finalizar el taller»)."
+      }
+    ];
+
+    const list = $("checklist");
+    list.innerHTML = "";
+    let score = 0;
+    checks.forEach(c => {
+      if (c.pass) score++;
+      const row = document.createElement("div");
+      row.className = "check-row";
+      row.innerHTML = `
+        <div class="check-icon ${c.pass ? "ok" : "no"}">${c.pass ? "✓" : "•"}</div>
+        <div><span class="check-letter">${c.letter}</span><strong>${c.label}</strong> —
+          <span class="check-msg">${c.pass ? c.msgOk : c.msgNo}</span>
+        </div>`;
+      list.appendChild(row);
+    });
+
+    const badge = $("scoreBadge");
+    badge.textContent = `${score} / 5`;
+    badge.className = "score-badge " + (score >= 5 ? "score-high" : score >= 3 ? "score-mid" : "score-low");
+  }
+
+  function updateProgress(v) {
+    const filled = fields.filter(f => v[f].trim().length > 0).length;
+    $("progress").style.width = (filled / fields.length * 100) + "%";
+  }
+
+  // ---------- Actions ----------
+  function copyOutcome() {
+    const text = $("preview").innerText.replace(/\[[^\]]+\]/g, "____");
+    navigator.clipboard.writeText(text).then(() => {
+      const m = $("copyMsg");
+      m.style.display = "block";
+      setTimeout(() => m.style.display = "none", 2200);
+    });
+  }
+
+  function resetAll() {
+    fields.forEach(f => $(f).value = "");
+    document.querySelectorAll(".verb-btn").forEach(x => x.classList.remove("selected"));
+    update();
+  }
+
+  function loadExample() {
+    $("audience").value = "los estudiantes de segundo año de Ingeniería Química de la UTT";
+    $("verbCustom").value = "desarrollar";
+    $("performance").value = "un plan de segregación, almacenamiento y disposición de residuos químicos para un laboratorio de enseñanza";
+    $("assessment").value = "un plan de gestión de residuos por escrito, evaluado conforme a la lista de verificación de las Normas de Residuos Peligrosos de la EMA";
+    $("standard").value = "obteniendo al menos 80 % en la rúbrica de cumplimiento";
+    $("time").value = "la semana 8";
+    // switch Bloom's tab to 'create'
+    document.querySelectorAll(".bloom-tab").forEach(x => x.classList.remove("active"));
+    document.querySelector('.bloom-tab[data-level="create"]').classList.add("active");
+    renderVerbs("create");
+    update();
+  }
+
+  // ---------- Wire up ----------
+  fields.forEach(f => $(f).addEventListener("input", update));
+  update();
+</script>
+</body>
+</html>
